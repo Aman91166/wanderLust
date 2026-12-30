@@ -88,15 +88,6 @@ app.use((req,res,next) => {
     next();
 });
 
-// app.get("/demouser", async(req, res) => {
-//     let fakeUser = new User({
-//         username: "Aman Rawat",
-//         email: "amanrawat@gmail.com",
-//     });
-
-//     let registerUser = await User.register(fakeUser, "aman1234");
-//     res.send(registerUser);
-// })
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
@@ -106,15 +97,18 @@ app.all("/{*splat}", (req, res, next) => {
     next(new ExpressError(404,"page not found"));
 });
 
-app.use((err, req, res, next) => {
-    let {statuscode =500, message = "something went wrong"} = err;
-    res.status(statuscode).render("error.ejs", {message});
-});
 
 app.get("/", (req, res) => {
   res.redirect("/listings");
 });
 
-app.listen(8080, (req, res) => {
+
+app.use((err, req, res, next) => {
+    let {statuscode =500, message = "something went wrong"} = err;
+    res.status(statuscode).render("error.ejs", {message});
+});
+
+const port = process.env.PORT || 8080;
+app.listen(port, (req, res) => {
     console.log("server listen");
 });
